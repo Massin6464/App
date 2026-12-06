@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8dfe7"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Notre petit nid">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Notre petit nid ♡</title>
+<style>
+:root{--pink:#f8dfe7;--rose:#b94768;--deep:#713d50;--cream:#fffaf8;--muted:#98717c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff8f8,#f9e5eb);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--deep);padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{max-width:560px;margin:auto;padding:16px 0 32px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 18px}.top h1{font-family:Georgia,serif;color:var(--rose);font-size:27px;margin:0}.top small{color:var(--muted);letter-spacing:1.5px;font-size:10px}
+.card{background:#fff;border:1px solid #f4dce4;border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 6px 22px #b9476810}
+.hero{text-align:center;background:linear-gradient(135deg,#fff,#fbe8ee)}.heart{font-size:44px}.hero h2{font-family:Georgia,serif;font-size:25px;margin:4px 0 8px}.muted{color:var(--muted);font-size:13px}
+h3{margin:0 0 12px;color:var(--rose);font-size:17px}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,textarea,select{width:100%;border:1px solid #efd2dc;background:#fffafb;border-radius:13px;padding:12px;font:inherit;color:var(--deep);outline:none}textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:14px;background:var(--rose);color:white;padding:12px 15px;font-weight:650;font-size:14px;cursor:pointer}button.secondary{background:#f9e8ed;color:var(--rose);border:1px solid #efd2dc}button:active{transform:scale(.98)}.full{width:100%;margin-top:10px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}nav button{padding:10px 3px;background:#fff;color:var(--rose);border:1px solid #f0d7df;font-size:12px}nav button.active{background:var(--rose);color:white}
+.panel{display:none}.panel.active{display:block}.count{text-align:center;background:#fbe8ee;border-radius:18px;padding:18px}.count strong{font-size:35px;color:var(--rose);display:block}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.item{background:#fff4f7;border-radius:14px;padding:12px;margin:8px 0;white-space:pre-wrap}.pill{display:inline-block;background:#f9e8ed;color:var(--rose);border-radius:20px;padding:6px 10px;font-size:12px}
+.widget{border:1px dashed #d88da4;background:#fff5f8;border-radius:18px;padding:15px;margin-top:10px}.widget strong{color:var(--rose)}
+small.note{display:block;color:var(--muted);line-height:1.5;margin-top:10px}
+footer{text-align:center;color:#ad8290;font:14px Georgia,serif;padding:16px}
+</style></head>
+<body><main>
+<header class="top"><div><h1>Notre petit nid ♡</h1><small>VOTRE PETIT MONDE À DEUX</small></div><span style="font-size:28px">♡</span></header>
+<section class="card hero"><div class="heart">💕</div><h2 id="coupleTitle">Votre histoire, votre cocon</h2><p class="muted">Un petit endroit rien qu'à vous deux.</p><span class="pill" id="linkStatus">Espace sur cet iPhone</span></section>
+<nav>
+<button class="active" data-tab="home">Accueil</button><button data-tab="messages">Petits mots</button><button data-tab="memories">Souvenirs</button><button data-tab="play">À deux</button>
+</nav>
+<section id="home" class="panel active">
+<div class="card"><h3>💕 Votre compteur amoureux</h3><div class="count"><strong id="days">—</strong><span class="muted">jours ensemble</span></div><label>Date de votre rencontre</label><input id="anniversary" type="date"><button class="full" id="saveDate">Enregistrer la date</button></div>
+<div class="card"><h3>🌸 Votre petit espace</h3><div class="row"><div><label>Ton prénom</label><input id="person1" placeholder="Ton prénom"></div><div><label>Son prénom</label><input id="person2" placeholder="Son prénom"></div></div><button class="full" id="saveNames">Enregistrer</button></div>
+<div class="card"><h3>💗 Humeur du jour</h3><select id="mood"><option>🥰 Amoureux(se)</option><option>😘 Besoin de câlins</option><option>😊 Heureux(se)</option><option>😴 Fatigué(e)</option><option>💭 Tu me manques</option></select><button class="full" id="saveMood">Garder mon humeur</button><p class="muted" id="moodSaved"></p></div>
+<div class="card"><h3>🧩 Aperçu de vos widgets</h3><div class="widget"><strong id="widgetDays">♡ Votre compteur</strong><p class="muted">Un aperçu du widget compteur à personnaliser.</p></div><div class="widget"><strong>💌 Petit mot du jour</strong><p id="widgetMessage">« Je pense à toi »</p></div><small class="note">Ces aperçus sont des cartes dans l'application, pas encore des widgets natifs iOS.</small></div>
+</section>
+<section id="messages" class="panel"><div class="card"><h3>💌 Boîte à petits mots</h3><textarea id="messageText" placeholder="Écris un mot doux…"></textarea><button class="full" id="addMessage">Ajouter un petit mot</button><div id="messageList"></div></div><div class="card"><h3>💋 Bisous virtuels</h3><div class="count"><strong id="kisses">0 💋</strong><span class="muted">bisous envoyés sur cet appareil</span></div><button class="full" id="kissBtn">Envoyer un bisou</button></div></section>
+<section id="memories" class="panel"><div class="card"><h3>📸 Notre album de souvenirs</h3><textarea id="memoryText" placeholder="Raconte un moment que tu veux garder…"></textarea><button class="full" id="addMemory">Ajouter au journal</button><div id="memoryList"></div><small class="note">Les photos pourront être ajoutées dans une prochaine version.</small></div></section>
+<section id="play" class="panel"><div class="card"><h3>🐻 Notre petit compagnon</h3><div class="count"><div style="font-size:56px" id="pet">🐣</div><strong id="petLevel">Niveau 1</strong><span class="muted">Faites-le grandir avec vos gestes d'amour</span></div><button class="full" id="feed">🍓 Nourrir et jouer</button></div><div class="card"><h3>❓ Question pour vous deux</h3><p id="question" style="font-family:Georgia,serif;font-size:19px">Quel est ton plus beau souvenir avec moi ?</p><button class="full secondary" id="nextQuestion">Autre question</button></div></section>
+<section class="card"><h3>🔐 Votre code privé</h3><p class="muted">Créez un code à partager pour identifier votre espace de couple.</p><label>Code de votre nid</label><div class="row"><input id="privateCode" maxlength="12" placeholder="Ex. NID-2026"><button id="saveCode">Enregistrer</button></div><p class="muted" id="codeResult"></p><small class="note">Important : ce code est enregistré localement sur cet iPhone. Il ne synchronise pas encore vos deux téléphones et ne protège pas un compte en ligne.</small></section>
+<footer>Fait avec amour, pour votre histoire ♡</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nid_'+k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem('nid_'+k,JSON.stringify(v));
+let messages=get('messages',['Tu es ma personne préférée ❤️','J’ai hâte de te retrouver 🥰']), memories=get('memories',[]), kisses=get('kisses',0), level=get('level',0);
+function render(){ $('messageList').innerHTML=messages.map(x=>`<div class="item">💗 ${escapeHtml(x)}</div>`).join('');$('memoryList').innerHTML=memories.map((x,i)=>`<div class="item"><span class="pill">Souvenir ${memories.length-i}</span><p>${escapeHtml(x)}</p></div>`).join('');$('kisses').textContent=kisses+' 💋';$('pet').textContent=level>=5?'🐻':level>=2?'🐰':'🐣';$('petLevel').textContent='Niveau '+(level+1);let date=get('date','');$('anniversary').value=date;updateDays();$('person1').value=get('p1','');$('person2').value=get('p2','');$('privateCode').value=get('code','');let mood=get('mood','');if(mood){$('mood').value=mood;$('moodSaved').textContent='Humeur enregistrée : '+mood;}let names=[get('p1',''),get('p2','')].filter(Boolean);if(names.length)$('coupleTitle').textContent=names.join(' & ')+' ♡';}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updateDays(){let d=get('date','');if(!d){$('days').textContent='♡';$('widgetDays').textContent='♡ Votre compteur';return}let n=Math.max(0,Math.floor((new Date().setHours(0,0,0,0)-new Date(d+'T00:00:00').getTime())/86400000));$('days').textContent=n;$('widgetDays').textContent=n+' jours ensemble ♡';}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+$('saveDate').onclick=()=>{set('date',$('anniversary').value);updateDays();alert('Date enregistrée 💗')};
+$('saveNames').onclick=()=>{set('p1',$('person1').value);set('p2',$('person2').value);render();};
+$('saveMood').onclick=()=>{set('mood',$('mood').value);$('moodSaved').textContent='Humeur enregistrée : '+$('mood').value;};
+$('addMessage').onclick=()=>{let v=$('messageText').value.trim();if(v){messages.unshift(v);set('messages',messages);$('messageText').value='';render();}};
+$('kissBtn').onclick=()=>{kisses++;set('kisses',kisses);render();};
+$('addMemory').onclick=()=>{let v=$('memoryText').value.trim();if(v){memories.unshift(v);set('memories',memories);$('memoryText').value='';render();}};
+$('feed').onclick=()=>{level=Math.min(10,level+1);set('level',level);render();};
+const qs=['Quel est ton plus beau souvenir avec moi ?','Où aimerais-tu partir en voyage ensemble ?','Quelle petite chose te rend heureux(se) avec moi ?','Quel serait notre rendez-vous idéal ?','Quelle chanson te fait penser à nous ?'];let qi=0;$('nextQuestion').onclick=()=>{$('question').textContent=qs[++qi%qs.length]};
+$('saveCode').onclick=()=>{let c=$('privateCode').value.trim().toUpperCase();if(c.length<4){$('codeResult').textContent='Choisis un code d’au moins 4 caractères.';return}set('code',c);$('codeResult').textContent='Code enregistré sur cet iPhone : '+c;};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
