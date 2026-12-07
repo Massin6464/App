@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8dfe7"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Notre petit nid">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
 <title>Notre petit nid ♡</title>
 <style>
 :root{--pink:#f8dfe7;--rose:#b94768;--deep:#713d50;--cream:#fffaf8;--muted:#98717c}
@@ -21,10 +22,11 @@ nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}nav b
 .widget{border:1px dashed #d88da4;background:#fff5f8;border-radius:18px;padding:15px;margin-top:10px}.widget strong{color:var(--rose)}
 small.note{display:block;color:var(--muted);line-height:1.5;margin-top:10px}
 footer{text-align:center;color:#ad8290;font:14px Georgia,serif;padding:16px}
+.stat{display:flex;align-items:center;gap:9px;margin:10px 0;font-size:12px}.stat span{width:75px}.bar{height:9px;flex:1;background:#f6e5ea;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e9a5b8,#b94768);border-radius:20px}.pet-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.pet-actions button{margin:0}.choice{display:flex;gap:7px;flex-wrap:wrap}.choice button{flex:1;min-width:90px}.quest{display:flex;align-items:center;gap:10px;background:#fff4f7;border-radius:14px;padding:11px;margin:8px 0}.quest input{width:auto}.tag{font-size:11px;color:#b94768;background:#f9e8ed;padding:4px 8px;border-radius:20px}.idea{padding:12px;border-radius:14px;background:#fff4f7;margin:8px 0}.idea button{padding:7px 10px;font-size:12px}
 </style></head>
 <body><main>
 <header class="top"><div><h1>Notre petit nid ♡</h1><small>VOTRE PETIT MONDE À DEUX</small></div><span style="font-size:28px">♡</span></header>
-<section class="card hero"><div class="heart">💕</div><h2 id="coupleTitle">Votre histoire, votre cocon</h2><p class="muted">Un petit endroit rien qu'à vous deux.</p><span class="pill" id="linkStatus">Espace sur cet iPhone</span></section>
+<section class="card hero"><div class="heart">💕</div><h2 id="coupleTitle">Votre histoire, votre cocon</h2><p class="muted">Un petit endroit rien qu'à vous deux.</p><span class="pill" id="linkStatus">Connexion à votre nid…</span></section>
 <nav>
 <button class="active" data-tab="home">Accueil</button><button data-tab="messages">Petits mots</button><button data-tab="memories">Souvenirs</button><button data-tab="play">À deux</button>
 </nav>
@@ -36,28 +38,219 @@ footer{text-align:center;color:#ad8290;font:14px Georgia,serif;padding:16px}
 </section>
 <section id="messages" class="panel"><div class="card"><h3>💌 Boîte à petits mots</h3><textarea id="messageText" placeholder="Écris un mot doux…"></textarea><button class="full" id="addMessage">Ajouter un petit mot</button><div id="messageList"></div></div><div class="card"><h3>💋 Bisous virtuels</h3><div class="count"><strong id="kisses">0 💋</strong><span class="muted">bisous envoyés sur cet appareil</span></div><button class="full" id="kissBtn">Envoyer un bisou</button></div></section>
 <section id="memories" class="panel"><div class="card"><h3>📸 Notre album de souvenirs</h3><textarea id="memoryText" placeholder="Raconte un moment que tu veux garder…"></textarea><button class="full" id="addMemory">Ajouter au journal</button><div id="memoryList"></div><small class="note">Les photos pourront être ajoutées dans une prochaine version.</small></div></section>
-<section id="play" class="panel"><div class="card"><h3>🐻 Notre petit compagnon</h3><div class="count"><div style="font-size:56px" id="pet">🐣</div><strong id="petLevel">Niveau 1</strong><span class="muted">Faites-le grandir avec vos gestes d'amour</span></div><button class="full" id="feed">🍓 Nourrir et jouer</button></div><div class="card"><h3>❓ Question pour vous deux</h3><p id="question" style="font-family:Georgia,serif;font-size:19px">Quel est ton plus beau souvenir avec moi ?</p><button class="full secondary" id="nextQuestion">Autre question</button></div></section>
-<section class="card"><h3>🔐 Votre code privé</h3><p class="muted">Créez un code à partager pour identifier votre espace de couple.</p><label>Code de votre nid</label><div class="row"><input id="privateCode" maxlength="12" placeholder="Ex. NID-2026"><button id="saveCode">Enregistrer</button></div><p class="muted" id="codeResult"></p><small class="note">Important : ce code est enregistré localement sur cet iPhone. Il ne synchronise pas encore vos deux téléphones et ne protège pas un compte en ligne.</small></section>
+<section id="play" class="panel">
+<div class="card"><h3>🐾 Votre compagnon à deux</h3><div class="count"><div style="font-size:64px" id="pet">🐣</div><strong id="petLevel">Bébé — niveau 1</strong><span class="muted" id="petMood">Il découvre votre petit nid…</span></div>
+<div class="row"><div><label>Son prénom</label><input id="petName" maxlength="18" placeholder="Ex. Mochi"></div><div><label>Son espèce</label><select id="petSpecies"><option value="🐰">Lapin</option><option value="🐱">Chat</option><option value="🦊">Renard</option><option value="🐻">Ourson</option><option value="🐼">Panda</option></select></div></div><button class="full secondary" id="savePetProfile">Enregistrer son identité</button>
+<div class="stat"><span>🍓 Faim</span><div class="bar"><i id="hungerBar" style="width:75%"></i></div><b id="hungerVal">75</b></div><div class="stat"><span>⚡ Énergie</span><div class="bar"><i id="energyBar" style="width:80%"></i></div><b id="energyVal">80</b></div><div class="stat"><span>💗 Joie</span><div class="bar"><i id="joyBar" style="width:70%"></i></div><b id="joyVal">70</b></div><div class="stat"><span>🫧 Propreté</span><div class="bar"><i id="cleanBar" style="width:80%"></i></div><b id="cleanVal">80</b></div><div class="stat"><span>🌿 Santé</span><div class="bar"><i id="healthBar" style="width:100%"></i></div><b id="healthVal">100</b></div>
+<p class="muted" id="petXp">0 / 50 XP · 🪙 0 pièces</p><div class="pet-actions"><button id="petFeed">🍓 Donner à manger</button><button id="petPlay">🎾 Jouer ensemble</button><button id="petWash" class="secondary">🫧 Le laver</button><button id="petRest" class="secondary">🌙 Le coucher</button><button id="petTrain" class="secondary">🧠 L'entraîner</button><button id="petCuddle" class="secondary">🤍 Câlin à deux</button></div><small class="note">Ses besoins évoluent doucement avec le temps. Vous pouvez vous relayer : les actions et sa progression sont partagées quand le nid est connecté.</small></div>
+<div class="card"><h3>🎯 Les petites missions du jour</h3><p class="muted">Trois gestes pour prendre soin de lui ensemble. Chaque mission ne rapporte sa récompense qu'une fois par jour.</p><div id="petQuests"></div><p class="pill" id="questReward">Récompenses : 15 pièces et 15 XP</p></div>
+<div class="card"><h3>🧸 Son évolution</h3><p id="petStory">Au fil de vos attentions, votre compagnon va gagner en confiance et débloquer de nouvelles étapes de vie.</p><div class="widget"><strong>🌱 Prochaine étape</strong><p class="muted" id="petNext">Encore quelques attentions pour grandir.</p></div></div>
+<div class="card"><h3>💞 Le rendez-vous du jour</h3><p id="question" style="font-family:Georgia,serif;font-size:19px">Quel petit moment de cette semaine aimerais-tu revivre avec moi ?</p><button class="full secondary" id="nextQuestion">Une autre question</button></div>
+<div class="card"><h3>✨ Idée de rendez-vous surprise</h3><p id="dateIdea">Préparez un pique-nique improvisé dans le salon, avec une playlist qui raconte votre histoire.</p><button class="full secondary" id="newDateIdea">Tirer une idée au hasard</button></div>
+<div class="card"><h3>🌍 Notre liste de rêves</h3><p class="muted">Les petites et grandes choses que vous voulez vivre ensemble.</p><input id="dreamInput" maxlength="120" placeholder="Ex. Voir les étoiles loin de la ville"><button class="full" id="addDream">Ajouter à notre liste</button><div id="dreamList"></div></div>
+</section>
+<section class="card"><h3>🔐 Votre nid partagé</h3>
+<p class="muted">Crée ton nid puis partage le code avec ta moitié. Elle pourra le rejoindre depuis son iPhone.</p>
+<button class="full" id="createCouple">Créer notre nid et générer un code</button>
+<label>Code reçu de ton/ta partenaire</label>
+<input id="privateCode" maxlength="24" autocomplete="off" placeholder="Entre le code de votre nid">
+<button class="full secondary" id="joinCouple">Rejoindre notre nid</button>
+<p class="muted" id="codeResult" aria-live="polite"></p>
+<small class="note">Le code est un secret à partager uniquement avec ton/ta partenaire. Chaque iPhone reçoit sa propre identité anonyme. Conserve ce navigateur et ne supprime pas ses données, sinon l’identité anonyme pourrait être perdue.</small></section>
 <footer>Fait avec amour, pour votre histoire ♡</footer>
 </main>
-<script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://mydsdutlwgedfgegeocu.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_UZA7CLjKzmNv1FuFPltZJA_d4mlPput';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nid_'+k))??d}catch{return d}};
 const set=(k,v)=>localStorage.setItem('nid_'+k,JSON.stringify(v));
-let messages=get('messages',['Tu es ma personne préférée ❤️','J’ai hâte de te retrouver 🥰']), memories=get('memories',[]), kisses=get('kisses',0), level=get('level',0);
-function render(){ $('messageList').innerHTML=messages.map(x=>`<div class="item">💗 ${escapeHtml(x)}</div>`).join('');$('memoryList').innerHTML=memories.map((x,i)=>`<div class="item"><span class="pill">Souvenir ${memories.length-i}</span><p>${escapeHtml(x)}</p></div>`).join('');$('kisses').textContent=kisses+' 💋';$('pet').textContent=level>=5?'🐻':level>=2?'🐰':'🐣';$('petLevel').textContent='Niveau '+(level+1);let date=get('date','');$('anniversary').value=date;updateDays();$('person1').value=get('p1','');$('person2').value=get('p2','');$('privateCode').value=get('code','');let mood=get('mood','');if(mood){$('mood').value=mood;$('moodSaved').textContent='Humeur enregistrée : '+mood;}let names=[get('p1',''),get('p2','')].filter(Boolean);if(names.length)$('coupleTitle').textContent=names.join(' & ')+' ♡';}
+if(!get('date','')) set('date','2022-10-02');
+let messages=[], memories=[], kisses=get('kisses',0), level=get('level',0);
+let user=null, coupleId=localStorage.getItem('nid_couple_id')||null;
+let linked=false;
+let petState=get('petState',{name:'Mochi',species:'🐰',hunger:75,energy:80,joy:70,clean:80,health:100,xp:0,coins:0,stage:0,questsDate:'',quests:[]});
+let dreams=get('dreams',[]);
+
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function updateDays(){let d=get('date','');if(!d){$('days').textContent='♡';$('widgetDays').textContent='♡ Votre compteur';return}let n=Math.max(0,Math.floor((new Date().setHours(0,0,0,0)-new Date(d+'T00:00:00').getTime())/86400000));$('days').textContent=n;$('widgetDays').textContent=n+' jours ensemble ♡';}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+function status(text){$('linkStatus').textContent=text;}
+function showError(error){$('codeResult').textContent=error?.message||String(error);}
+
+function render(){
+  $('messageList').innerHTML=messages.map(x=>`<div class="item">💗 ${escapeHtml(x.content)}</div>`).join('');
+  $('memoryList').innerHTML=memories.map((x,i)=>`<div class="item"><span class="pill">Souvenir ${memories.length-i}</span><p>${escapeHtml(x.title)}</p>${x.content?`<p>${escapeHtml(x.content)}</p>`:''}</div>`).join('');
+  $('kisses').textContent=kisses+' 💋';
+  $('pet').textContent=level>=5?'🐻':level>=2?'🐰':'🐣';
+  $('petLevel').textContent='Niveau '+(level+1);
+  let date=get('date',''); $('anniversary').value=date; updateDays();
+  $('person1').value=get('p1',''); $('person2').value=get('p2','');
+  let mood=get('mood',''); if(mood){$('mood').value=mood;$('moodSaved').textContent='Humeur enregistrée : '+mood;}
+  let names=[get('p1',''),get('p2','')].filter(Boolean); if(names.length)$('coupleTitle').textContent=names.join(' & ')+' ♡';
+  renderPet();
+}
+function updateDays(){
+  let d=get('date','');
+  if(!d){$('days').textContent='♡';$('widgetDays').textContent='♡ Votre compteur';return}
+  let n=Math.max(0,Math.floor((new Date().setHours(0,0,0,0)-new Date(d+'T00:00:00').getTime())/86400000));
+  $('days').textContent=n; $('widgetDays').textContent=n+' jours ensemble ♡';
+}
+async function ensureLogin(){
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error) throw error;
+  if(session?.user){user=session.user;return;}
+  const {data,error:signError}=await supabase.auth.signInAnonymously();
+  if(signError) throw signError;
+  user=data.user;
+}
+async function loadCouple(){
+  if(!user) return;
+  const {data,error}=await supabase.from('couple_members').select('couple_id').eq('user_id',user.id).maybeSingle();
+  if(error) throw error;
+  if(data?.couple_id){
+    coupleId=data.couple_id; localStorage.setItem('nid_couple_id',coupleId); linked=true;
+    const [m,mem]=await Promise.all([
+      supabase.from('messages').select('id,content,created_at').eq('couple_id',coupleId).order('created_at',{ascending:false}),
+      supabase.from('memories').select('id,title,content,created_at').eq('couple_id',coupleId).order('created_at',{ascending:false})
+    ]);
+    if(m.error) throw m.error; if(mem.error) throw mem.error;
+    messages=m.data||[]; memories=mem.data||[];
+    const petResult=await supabase.from('couple_pet').select('*').eq('couple_id',coupleId).maybeSingle();
+    if(petResult.error) throw petResult.error;
+    if(petResult.data){petState=petResult.data.state; set('petState',petState); applyPetDecay();} else {await savePetState();}
+    status('♡ Votre nid est synchronisé');
+    $('codeResult').textContent='Vous êtes bien connecté(e) à votre nid partagé. 💗';
+  } else {
+    coupleId=null; localStorage.removeItem('nid_couple_id'); linked=false;
+    messages=[]; memories=[]; status('En attente de votre code de couple');
+  }
+  render();
+}
+function randomCode(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes=new Uint8Array(12); crypto.getRandomValues(bytes);
+  return Array.from(bytes,b=>chars[b%chars.length]).join('');
+}
+async function createCouple(){
+  $('createCouple').disabled=true;
+  try{
+    if(!user) await ensureLogin();
+    const code=randomCode();
+    const {data,error}=await supabase.rpc('create_couple',{p_code:code});
+    if(error) throw error;
+    coupleId=data; localStorage.setItem('nid_couple_id',coupleId);
+    $('privateCode').value=code;
+    $('codeResult').textContent='Votre code secret : '+code+' — copie-le et envoie-le à ta moitié. 💗';
+    await loadCouple();
+    $('codeResult').textContent='Votre code secret : '+code+' — copie-le et partage-le uniquement avec ta moitié. 💗';
+  }catch(e){showError(e);}
+  finally{$('createCouple').disabled=false;}
+}
+async function joinCouple(){
+  const code=$('privateCode').value.trim().toUpperCase();
+  if(code.length<10){$('codeResult').textContent='Le code doit contenir au moins 10 caractères.';return;}
+  $('joinCouple').disabled=true;
+  try{
+    if(!user) await ensureLogin();
+    const {data,error}=await supabase.rpc('join_couple',{p_code:code});
+    if(error) throw error;
+    coupleId=data; localStorage.setItem('nid_couple_id',coupleId);
+    await loadCouple();
+    $('codeResult').textContent='Bienvenue dans votre petit nid partagé ! 💗';
+  }catch(e){showError(e);}
+  finally{$('joinCouple').disabled=false;}
+}
+
+function applyPetDecay(){
+  const now=Date.now(), last=petState.lastTick||now, hours=Math.min(72,Math.max(0,(now-last)/3600000));
+  petState.hunger=Math.max(0,Math.round(petState.hunger-hours*2));
+  petState.energy=Math.max(0,Math.round(petState.energy-hours*1.2));
+  petState.clean=Math.max(0,Math.round(petState.clean-hours*.8));
+  if(petState.hunger<20||petState.clean<15) petState.health=Math.max(10,petState.health-Math.floor(hours));
+  petState.lastTick=now; set('petState',petState); renderPet();
+}
+function stageInfo(){let x=petState.xp;return x>=300?3:x>=150?2:x>=50?1:0;}
+function petEmoji(){const stages=[petState.species,petState.species,petState.species,petState.species];return stages[stageInfo()];}
+function renderPet(){
+  const stage=stageInfo(); petState.stage=stage;
+  $('pet').textContent=petEmoji(); $('petLevel').textContent=['Bébé — niveau 1','Petit compagnon — niveau 2','Compagnon épanoui — niveau 3','Gardien du nid — niveau 4'][stage];
+  $('petName').value=petState.name||'Mochi'; $('petSpecies').value=petState.species||'🐰';
+  const mood=petState.hunger<20?'a très faim':petState.energy<20?'est épuisé':petState.joy<25?'a besoin de jouer':petState.clean<20?'a besoin d’un bain':'se sent aimé et en sécurité';
+  $('petMood').textContent=(petState.name||'Votre compagnon')+' '+mood+'.';
+  for(const [key,id] of [['hunger','hunger'],['energy','energy'],['joy','joy'],['clean','clean'],['health','health']]){$(id+'Bar').style.width=petState[key]+'%';$(id+'Val').textContent=petState[key];}
+  const next=[50,150,300,300][stage]; $('petXp').textContent=petState.xp+' XP · '+petState.coins+' 🪙 pièces';
+  $('petNext').textContent=stage===3?'Votre compagnon a atteint son évolution ultime !':(next-petState.xp)+' XP avant sa prochaine évolution.';
+  $('petStory').textContent=stage===0?'Il apprend encore à vous connaître. Des soins réguliers lui donnent confiance.':stage===1?'Il reconnaît vos voix et commence à prendre ses petites habitudes.':stage===2?'Il est devenu votre complice : vos routines renforcent son lien avec vous.':'Il est le gardien officiel de votre petit nid. Quelle belle aventure à trois !';
+  const today=new Date().toISOString().slice(0,10); if(petState.questsDate!==today){petState.questsDate=today;petState.quests=[];}
+  const quests=[['feed','Donner un repas','🍓'],['play','Jouer cinq minutes','🎾'],['cuddle','Lui offrir un câlin','🤍']];
+  $('petQuests').innerHTML=quests.map(([id,label,emoji])=>`<div class="quest"><input type="checkbox" disabled ${petState.quests.includes(id)?'checked':''}><span>${emoji} ${label}</span><span class="tag">${petState.quests.includes(id)?'Fait':'À faire'}</span></div>`).join('');
+  $('questReward').textContent=petState.quests.length===3?'Missions terminées ! Bravo à vous deux 💗':'Récompenses : 15 pièces et 15 XP';
+  $('dreamList').innerHTML=dreams.map((d,i)=>`<div class="idea">${escapeHtml(d)} <button class="secondary" data-dream="${i}">Retirer</button></div>`).join('');
+  document.querySelectorAll('[data-dream]').forEach(b=>b.onclick=()=>{dreams.splice(Number(b.dataset.dream),1);set('dreams',dreams);renderPet();});
+}
+async function savePetState(){
+  petState.lastTick=Date.now();set('petState',petState);
+  if(linked&&coupleId&&user){const {error}=await supabase.from('couple_pet').upsert({couple_id:coupleId,state:petState,updated_by:user.id},{onConflict:'couple_id'});if(error)throw error;}
+  renderPet();
+}
+async function petAction(action){
+  const q={feed:{hunger:25,joy:3,energy:-2,xp:8,coins:3},play:{hunger:-5,joy:22,energy:-18,clean:-5,xp:10,coins:4},wash:{clean:35,joy:3,energy:-3,xp:7,coins:2},rest:{energy:35,hunger:-4,xp:5,coins:2},train:{energy:-15,joy:5,xp:14,coins:5},cuddle:{joy:15,health:3,xp:7,coins:2}}[action];
+  if(!q)return;
+  if(action==='play'&&petState.energy<12){$('petMood').textContent='Il est trop fatigué pour jouer. Laissez-le se reposer.';return;}
+  if(action==='train'&&petState.energy<20){$('petMood').textContent='Il manque d’énergie pour s’entraîner.';return;}
+  for(const k of ['hunger','joy','energy','clean','health'])if(q[k])petState[k]=Math.max(0,Math.min(100,petState[k]+q[k]));
+  petState.xp+=q.xp||0;petState.coins+=q.coins||0;
+  if(['feed','play','cuddle'].includes(action)){
+    const today=new Date().toISOString().slice(0,10);if(petState.questsDate!==today){petState.questsDate=today;petState.quests=[];}
+    if(!petState.quests.includes(action)){petState.quests.push(action);if(petState.quests.length===3){petState.xp+=15;petState.coins+=15;}}
+  }
+  await savePetState();
+}
+const dateIdeas=['Organisez un pique-nique dans le salon avec une nappe et vos snacks préférés.','Partez marcher sans itinéraire et choisissez une rue au hasard.','Recréez votre premier rendez-vous avec un petit détail surprise.','Faites une soirée dégustation à l’aveugle avec trois gourmandises.','Écrivez chacun trois rêves et inventez votre prochain mini-défi.','Prenez une photo au même endroit aujourd’hui, puis chaque année.','Préparez une playlist de cinq chansons qui racontent votre histoire.','Cuisinez ensemble un plat que vous n’avez jamais essayé.'];
+const deepQuestions=['Quel moment avec moi t’a donné le sentiment d’être vraiment compris(e) ?','Qu’aimerais-tu qu’on protège toujours dans notre relation ?','Quelle petite habitude aimerais-tu qu’on crée ensemble ?','Quand te sens-tu le plus aimé(e) par moi ?','Quel rêve un peu fou aimerais-tu qu’on réalise à deux ?','Qu’est-ce que tu as appris sur toi depuis notre rencontre ?','Comment puis-je mieux te soutenir dans les périodes difficiles ?','Quel souvenir aimerais-tu raconter à notre futur nous ?'];
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+});
 $('saveDate').onclick=()=>{set('date',$('anniversary').value);updateDays();alert('Date enregistrée 💗')};
 $('saveNames').onclick=()=>{set('p1',$('person1').value);set('p2',$('person2').value);render();};
 $('saveMood').onclick=()=>{set('mood',$('mood').value);$('moodSaved').textContent='Humeur enregistrée : '+$('mood').value;};
-$('addMessage').onclick=()=>{let v=$('messageText').value.trim();if(v){messages.unshift(v);set('messages',messages);$('messageText').value='';render();}};
+$('addMessage').onclick=async()=>{
+  const v=$('messageText').value.trim(); if(!v)return;
+  if(!linked){$('messageList').innerHTML='<p class="muted">Crée ou rejoins votre nid pour partager les messages entre vos iPhone.</p>';return;}
+  $('addMessage').disabled=true;
+  const {error}=await supabase.from('messages').insert({couple_id:coupleId,author_id:user.id,content:v});
+  $('addMessage').disabled=false;
+  if(error){alert('Impossible d’ajouter le message : '+error.message);return;}
+  $('messageText').value=''; await loadCouple();
+};
 $('kissBtn').onclick=()=>{kisses++;set('kisses',kisses);render();};
-$('addMemory').onclick=()=>{let v=$('memoryText').value.trim();if(v){memories.unshift(v);set('memories',memories);$('memoryText').value='';render();}};
-$('feed').onclick=()=>{level=Math.min(10,level+1);set('level',level);render();};
-const qs=['Quel est ton plus beau souvenir avec moi ?','Où aimerais-tu partir en voyage ensemble ?','Quelle petite chose te rend heureux(se) avec moi ?','Quel serait notre rendez-vous idéal ?','Quelle chanson te fait penser à nous ?'];let qi=0;$('nextQuestion').onclick=()=>{$('question').textContent=qs[++qi%qs.length]};
-$('saveCode').onclick=()=>{let c=$('privateCode').value.trim().toUpperCase();if(c.length<4){$('codeResult').textContent='Choisis un code d’au moins 4 caractères.';return}set('code',c);$('codeResult').textContent='Code enregistré sur cet iPhone : '+c;};
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('addMemory').onclick=async()=>{
+  const v=$('memoryText').value.trim(); if(!v)return;
+  if(!linked){alert('Crée ou rejoins votre nid pour partager les souvenirs.');return;}
+  $('addMemory').disabled=true;
+  const {error}=await supabase.from('memories').insert({couple_id:coupleId,author_id:user.id,title:v,content:''});
+  $('addMemory').disabled=false;
+  if(error){alert('Impossible d’ajouter le souvenir : '+error.message);return;}
+  $('memoryText').value=''; await loadCouple();
+};
+$('petFeed').onclick=()=>petAction('feed');$('petPlay').onclick=()=>petAction('play');$('petWash').onclick=()=>petAction('wash');$('petRest').onclick=()=>petAction('rest');$('petTrain').onclick=()=>petAction('train');$('petCuddle').onclick=()=>petAction('cuddle');
+$('savePetProfile').onclick=async()=>{petState.name=$('petName').value.trim().slice(0,18)||'Mochi';petState.species=$('petSpecies').value;await savePetState();};
+let qi=0;$('nextQuestion').onclick=()=>{$('question').textContent=deepQuestions[++qi%deepQuestions.length]};
+$('newDateIdea').onclick=()=>{$('dateIdea').textContent=dateIdeas[Math.floor(Math.random()*dateIdeas.length)]};
+$('addDream').onclick=()=>{const v=$('dreamInput').value.trim();if(!v)return;dreams.unshift(v);set('dreams',dreams);$('dreamInput').value='';renderPet();};
+$('createCouple').onclick=createCouple;
+$('joinCouple').onclick=joinCouple;
+
+(async()=>{
+  render();
+  try{await ensureLogin(); await loadCouple();}
+  catch(e){status('Connexion indisponible');$('codeResult').textContent='Erreur de connexion : '+e.message;}
+  // Actualise les messages et souvenirs partagés périodiquement sur les deux iPhone.
+  window.setInterval(async()=>{if(linked){try{await loadCouple();}catch(e){console.warn('Actualisation impossible',e);}}},15000);
+})();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script></body></html>
